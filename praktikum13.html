@@ -117,9 +117,6 @@
     </div>
 
     <script>
-        // ==========================================
-        // DATA AWAL
-        // ==========================================
         const defaultComments = [
             {
                 id: 1,
@@ -146,21 +143,12 @@
             }
         ];
 
-        // ==========================================
-        // LOAD DATA
-        // ==========================================
         let comments = JSON.parse(localStorage.getItem("comments")) || defaultComments;
 
-        // ==========================================
-        // SAVE DATA
-        // ==========================================
         function saveData() {
             localStorage.setItem("comments", JSON.stringify(comments));
         }
 
-        // ==========================================
-        // MENAMPILKAN KOMENTAR
-        // ==========================================
         function renderComments() {
             const container = document.getElementById("commentList");
             container.innerHTML = "";
@@ -198,10 +186,7 @@
                 container.appendChild(card);
             });
         }
-
-        // ==========================================
-        // MENAMBAH KOMENTAR
-        // ==========================================
+        
         function addComment() {
             const nameInput = document.getElementById("username");
             const commentInput = document.getElementById("comment");
@@ -229,9 +214,6 @@
             commentInput.value = "";
         }
 
-        // ==========================================
-        // MENAMBAH LIKE
-        // ==========================================
         function likeComment(id) {
             const comment = comments.find(c => c.id === id);
             if (comment) {
@@ -241,9 +223,6 @@
             }
         }
 
-        // ==========================================
-        // SHOW / HIDE REPLY
-        // ==========================================
         function toggleReplies(id) {
             const replyBox = document.getElementById(`replyBox-${id}`);
             if (replyBox.style.display === "block") {
@@ -253,9 +232,6 @@
             }
         }
 
-        // ==========================================
-        // SHOW / HIDE FORM REPLY
-        // ==========================================
         function showReplyForm(id) {
             const replyForm = document.getElementById(`replyForm-${id}`);
             if (replyForm.style.display === "block") {
@@ -265,9 +241,6 @@
             }
         }
 
-        // ==========================================
-        // MENAMBAH REPLY
-        // ==========================================
         function addReply(id) {
             const replyNameInput = document.getElementById(`replyName-${id}`);
             const replyTextInput = document.getElementById(`replyText-${id}`);
@@ -290,9 +263,6 @@
             }
         }
 
-        // ==========================================
-        // PROGRAM DIMULAI DI SINI
-        // ==========================================
         renderComments();
     </script>
 
